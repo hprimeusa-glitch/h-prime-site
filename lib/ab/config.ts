@@ -21,4 +21,7 @@ export const EXPERIMENTS: Experiment[] = [
   // A/A sanity experiment: renders nothing different; validates split + pipeline (SRM must pass).
   // Leads on this site come from the Workiz iframe, so 'lead' is recorded on /thank-you-page.
   { id: 'hprime-main-aa-1', slot: 'aa', status: 'running', variants: ['A', 'B'] },
+  // Hero price: B states the $75 service call (subtitle + badge). Exposure next to the hero,
+  // residential hero pages only (components/Hero.tsx priceTest; not commercial, not brand deep pages).
+  { id: 'hprime-main-hero-price', slot: 'page', status: 'running', variants: ['A', 'B'] },
 ];

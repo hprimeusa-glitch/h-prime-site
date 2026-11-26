@@ -2,6 +2,13 @@ import { Zap, Award, Shield, DollarSign } from 'lucide-react';
 import Image from 'next/image';
 import GoogleRating from './GoogleRating';
 import HeroCTAButtons from './HeroCTAButtons';
+import { getVariant } from '@/lib/ab/server';
+import { AbExposure } from '@/lib/ab/client';
+
+// A/B hprime-main-hero-price (registry.yaml). B states the $75 service call above the fold
+// (Taras 10.09.2026: appliance service call $75; same wording as the brand deep pages).
+const PRICE_TEST_ID = 'hprime-main-hero-price';
+const PRICE_B_SUBTITLE = '$75 service call \u2022 Price before any repair starts \u2022 All major brands';
 
 interface HeroProps {
   title: string;
@@ -11,9 +18,13 @@ interface HeroProps {
   brand?: string;
   brandLogo?: string;
   applianceImage?: string;
+  /** Residential hero pages in the price test. Off on pages that already state the price. */
+  priceTest?: boolean;
 }
 
-export default function Hero({ title, subtitle = 'Same-day service, certified technicians', brand, brandLogo, applianceImage }: HeroProps) {
+export default async function Hero({ title, subtitle = 'Same-day service, certified technicians', brand, brandLogo, applianceImage, priceTest = false }: HeroProps) {
+  const priceVariant = priceTest ? await getVariant(PRICE_TEST_ID) : null;
+  const showPrice = priceVariant === 'B';
   const backgroundImage = applianceImage || "/hero-bg.webp";
 
   return (
@@ -76,8 +87,9 @@ export default function Hero({ title, subtitle = 'Same-day service, certified te
 
               {/* Subtitle */}
               <p className="text-lg md:text-xl text-gray-700 md:text-gray-200 mb-2 md:mb-0">
-                {subtitle}
+                {showPrice ? PRICE_B_SUBTITLE : subtitle}
               </p>
+              {priceTest && <AbExposure id={PRICE_TEST_ID} rendered={priceVariant} />}
 
             </div>
 
@@ -99,7 +111,7 @@ export default function Hero({ title, subtitle = 'Same-day service, certified te
                 </div>
                 <div className="bg-white/80 md:bg-white/10 backdrop-blur-sm p-2 md:p-2 rounded shadow-md md:shadow-none text-center md:text-left flex md:flex-row flex-col md:items-center md:gap-3">
                   <DollarSign className="w-6 h-6 mx-auto md:mx-0 mb-1 md:mb-0" style={{ color: '#FFC704' }} />
-                  <div className="font-semibold text-xs md:text-base text-gray-900 md:text-white">Transparent Pricing</div>
+                  <div className="font-semibold text-xs md:text-base text-gray-900 md:text-white">{showPrice ? '$75 Service Call' : 'Transparent Pricing'}</div>
                 </div>
               </div>
 

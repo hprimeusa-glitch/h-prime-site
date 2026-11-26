@@ -96,7 +96,7 @@ export default async function ApplianceRepairPage({ params }: PageProps) {
         />
       )}
 
-      <Hero
+      <Hero priceTest
         title={`Same-Day ${appliance.name} Repair in Denver Metro area`}
         subtitle="Expert repair service for all major brands • Same-day appointments available"
         applianceImage={appliance.image}

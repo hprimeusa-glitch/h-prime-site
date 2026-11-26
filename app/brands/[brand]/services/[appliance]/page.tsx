@@ -64,7 +64,7 @@ export default async function BrandApplianceRepairPage({ params }: PageProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
 
-      <Hero
+      <Hero priceTest
         title={`Same-Day ${brand.name} ${appliance.name} Repair in Denver Metro area`}
         subtitle={`Professional ${brand.name} ${appliance.name.toLowerCase()} repair services. Same-day service available.`}
         appliance={appliance.name}

@@ -51,7 +51,7 @@ export default function HomePage() {
       />
 
       {/* Hero Section */}
-      <Hero
+      <Hero priceTest
         title="Denver Appliance Repair Services – Fast & Reliable!"
         subtitle="Appliance Trouble? We Will Fix It — Fast and Easy!"
       />

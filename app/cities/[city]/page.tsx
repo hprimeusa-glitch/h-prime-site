@@ -69,7 +69,7 @@ export default async function CityPage({ params }: PageProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
       
-      <Hero 
+      <Hero priceTest
         title={`Same-Day Appliance Repair in ${city.name} & Surrounding Areas`}
         subtitle="Certified technicians, all major brands, professional service"
         city={city.name}
