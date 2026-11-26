@@ -1,6 +1,8 @@
 'use client';
 
+import { useEffect } from 'react';
 import { X } from 'lucide-react';
+import { abTrack } from '@/lib/ab/client';
 import { getWorkizBookingUrl } from '@/lib/utm';
 
 interface LeadFormModalProps {
@@ -9,6 +11,10 @@ interface LeadFormModalProps {
 }
 
 export default function LeadFormModal({ isOpen, onClose }: LeadFormModalProps) {
+  useEffect(() => {
+    if (isOpen) abTrack('form_open');
+  }, [isOpen]);
+
   if (!isOpen) return null;
 
   // Modal only mounts on user click (client-side), safe to read sessionStorage here
