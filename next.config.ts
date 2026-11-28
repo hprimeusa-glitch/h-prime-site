@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { HUB_REDIRECTS } from "./lib/data/hubRedirects";
 
 const nextConfig: NextConfig = {
   // Image optimization
@@ -91,6 +92,13 @@ const nextConfig: NextConfig = {
         destination: '/#contact',
         permanent: true,
       },
+      // Denver city x service combos without AI impressions → their service hub
+      // (lib/data/hubRedirects.ts, 2026-11-28)
+      ...HUB_REDIRECTS.map((r) => ({
+        source: r.source,
+        destination: r.destination,
+        permanent: true,
+      })),
     ];
   },
 

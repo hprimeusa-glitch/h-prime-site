@@ -34,6 +34,7 @@ const PAGE_LAST_MODIFIED: Record<string, string> = {
   '/services/microwave-repair': '2026-10-26',
   '/services/gas-dryer-repair': '2026-11-02',
   '/services/wine-cooler-repair': '2026-11-02',
+  '/services/ice-machine-repair': '2026-11-28',
 };
 
 /** Date for one pathname: the page's own rewrite date if it is newer than the template. */
