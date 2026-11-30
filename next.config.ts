@@ -2,6 +2,11 @@ import type { NextConfig } from "next";
 import { HUB_REDIRECTS } from "./lib/data/hubRedirects";
 
 const nextConfig: NextConfig = {
+  // SEO: render <title>, description, canonical and robots in <head> for every user agent.
+  // The A/B hero variant (26.11) makes routes dynamic; Next then streams metadata into <body>
+  // for UAs outside htmlLimitedBots (Googlebot included), and Google ignores a body canonical.
+  htmlLimitedBots: /.*/,
+
   // Image optimization
   images: {
     formats: ['image/avif', 'image/webp'],
