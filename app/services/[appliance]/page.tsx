@@ -17,6 +17,7 @@ import {
   generateBreadcrumbSchema,
   generateFAQSchema,
 } from '@/lib/seo/schema';
+import IndexedRelatedLinks from '@/components/IndexedRelatedLinks';
 
 interface PageProps {
   params: Promise<{
@@ -226,6 +227,8 @@ export default async function ApplianceRepairPage({ params }: PageProps) {
 
       {/* Long-form SEO text sits below reviews so the selling blocks come first */}
       {deep ? <ServiceDeepContent content={deep} /> : <SEOContent appliance={cleanSlug} />}
+
+      <IndexedRelatedLinks path={`/services/${applianceSlug}`} title={`${appliance.name} repair by area and brand`} />
     </>
   );
 }

@@ -18,6 +18,7 @@ import {
   generateBreadcrumbSchema,
   generateFAQSchema,
 } from '@/lib/seo/schema';
+import IndexedRelatedLinks from '@/components/IndexedRelatedLinks';
 
 interface PageProps {
   params: Promise<{
@@ -91,6 +92,7 @@ export default async function BrandRepairPage({ params }: PageProps) {
           applianceSlugs={relevantApplianceSlugs}
           reviews={brandReviews[cleanSlug] ?? []}
         />
+        <IndexedRelatedLinks path={`/brands/${brandSlug}`} title={`More ${brand.name} repair pages`} />
       </>
     );
   }
@@ -182,6 +184,8 @@ export default async function BrandRepairPage({ params }: PageProps) {
 
       {/* Long-form SEO text sits below reviews so the selling blocks come first */}
       <SEOContent brand={cleanSlug} />
+
+      <IndexedRelatedLinks path={`/brands/${brandSlug}`} title={`More ${brand.name} repair pages`} />
     </>
   );
 }

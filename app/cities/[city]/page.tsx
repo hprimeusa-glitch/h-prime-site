@@ -10,6 +10,7 @@ import { cities, publicCities, getCitiesByCounty } from '@/lib/data/cities';
 import { appliances } from '@/lib/data/appliances';
 import { generatePageMetadata } from '@/lib/seo/metadata';
 import { generateLocalBusinessSchema, generateServiceSchema, generateBreadcrumbSchema } from '@/lib/seo/schema';
+import IndexedRelatedLinks from '@/components/IndexedRelatedLinks';
 
 interface PageProps {
   params: Promise<{
@@ -114,6 +115,8 @@ export default async function CityPage({ params }: PageProps) {
 
       {/* Long-form SEO text sits below reviews so the selling blocks come first */}
       <SEOContent city={citySlug} county={city.county} />
+
+      <IndexedRelatedLinks path={`/cities/${citySlug}`} title={`Appliance repair services in ${city.name}`} />
     </>
   );
 }
