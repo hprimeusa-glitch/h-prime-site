@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { PHONE_DISPLAY, PHONE_NUMBER, BUSINESS_EMAIL, BUSINESS_NAME, BUSINESS_ADDRESS } from '@/lib/utils';
-import { appliances } from '@/lib/data/appliances';
+import { appliances, hubPath } from '@/lib/data/appliances';
 
 export default function Footer() {
   const majorAppliances = appliances.slice(0, 15);
@@ -46,7 +46,7 @@ export default function Footer() {
               {majorAppliances.map((appliance) => (
                 <li key={appliance.slug}>
                   <Link
-                    href={`/services/${appliance.slug}-repair`}
+                    href={hubPath(appliance.slug)}
                     className="hover:text-white transition text-sm"
                   >
                     {appliance.title}

@@ -1,4 +1,5 @@
 import { GOOGLE_RATING, GOOGLE_REVIEW_COUNT } from '@/lib/utils';
+import { hubPath } from '@/lib/data/appliances';
 
 interface SchemaParams {
   city?: string;
@@ -130,7 +131,7 @@ export function generateBreadcrumbSchema(params: SchemaParams) {
       name: `${formatApplianceName(appliance)} Repair`,
       item: city
         ? `${SITE_URL}/cities/${city}/services/${appliance}-repair`
-        : `${SITE_URL}/services/${appliance}-repair`,
+        : `${SITE_URL}${hubPath(appliance)}`,
     });
   }
 

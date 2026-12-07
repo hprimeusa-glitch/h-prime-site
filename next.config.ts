@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import { HUB_REDIRECTS } from "./lib/data/hubRedirects";
+import { movedHubRedirects } from "./lib/data/appliances";
 
 const nextConfig: NextConfig = {
   // SEO: render <title>, description, canonical and robots in <head> for every user agent.
@@ -100,6 +101,15 @@ const nextConfig: NextConfig = {
       // Denver city x service combos without AI impressions → their service hub
       // (lib/data/hubRedirects.ts, 2026-11-28)
       ...HUB_REDIRECTS.map((r) => ({
+        source: r.source,
+        destination: r.destination,
+        permanent: true,
+      })),
+      // Hubs moved to a new URL key (hubPathOverrides in lib/data/appliances.ts, 2026-12-07):
+      // /services/garbage-disposal-repair → /services/garbage-disposal-repair-denver.
+      // Redirects run before middleware.ts, so ad clicks (query string kept) land on the new
+      // path and get the same geo rewrite there.
+      ...movedHubRedirects.map((r) => ({
         source: r.source,
         destination: r.destination,
         permanent: true,

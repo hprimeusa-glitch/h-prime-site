@@ -12,7 +12,8 @@
  * Written against the Search Console queries of each hub (90 days to 2026-10-24); every
  * fact has its source in Clients/H-Prime/SEO/sources-2026-10-26/<slug>-sources.md
  * (gas-dryer and wine-cooler, 2026-11-02: sources-2026-11-02/; ice-machine, 2026-11-10:
- * sources-2026-11-10/, home ice makers only).
+ * sources-2026-11-10/, home ice makers only; oven, 2026-12-07: sources-2026-12-07/oven/ and
+ * factcheck-oven-hub-2026-12-07.md).
  */
 
 export interface ServiceSection {
@@ -47,6 +48,7 @@ import { content as microwave } from '@/lib/data/services/microwave';
 import { content as gasDryer } from '@/lib/data/services/gas-dryer';
 import { content as wineCooler } from '@/lib/data/services/wine-cooler';
 import { content as iceMachine } from '@/lib/data/services/ice-machine';
+import { content as oven } from '@/lib/data/services/oven';
 
 export const serviceContent: Record<string, ServiceContent> = {
   dryer,
@@ -56,6 +58,7 @@ export const serviceContent: Record<string, ServiceContent> = {
   'gas-dryer': gasDryer,
   'wine-cooler': wineCooler,
   'ice-machine': iceMachine,
+  oven,
 };
 
 export function getServiceContent(slug: string): ServiceContent | undefined {

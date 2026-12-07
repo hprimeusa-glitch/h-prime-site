@@ -6,7 +6,7 @@ import BenefitCards from '@/components/BenefitCards';
 import type { BrandContent } from '@/lib/data/brandContent';
 import type { Review } from '@/lib/data/reviews';
 import type { Brand } from '@/lib/data/brands';
-import { appliances } from '@/lib/data/appliances';
+import { appliances, hubPath } from '@/lib/data/appliances';
 import { PHONE_NUMBER, PHONE_DISPLAY } from '@/lib/utils';
 
 interface Props {
@@ -63,7 +63,7 @@ export default function BrandDeepPage({ content, brand, applianceSlugs, reviews 
         heading={`${brand.name} repair services in Denver`}
         items={hubs.map((a) => ({
           key: a.slug,
-          href: `/services/${a.slug}-repair`,
+          href: hubPath(a.slug),
           title: `${brand.name} ${a.name} Repair`,
           image: a.image,
           alt: `${brand.name} ${a.name.toLowerCase()} repair`,

@@ -6,7 +6,7 @@ import Hero from '@/components/Hero';
 import Reviews from '@/components/Reviews';
 import SEOContent from '@/components/SEOContent';
 import ServiceDeepContent from '@/components/ServiceDeepContent';
-import { appliances } from '@/lib/data/appliances';
+import { appliances, hubPath, hubPathOverrides, applianceSlugForHub } from '@/lib/data/appliances';
 import { brands } from '@/lib/data/brands';
 import { getBrandsForAppliance } from '@/lib/data/serviceBrands';
 import { getServiceContent } from '@/lib/data/serviceContent';
@@ -26,18 +26,28 @@ interface PageProps {
 }
 
 export async function generateStaticParams() {
+  // Segment after /services/: <slug>-repair, or a moved hub's new key (hubPathOverrides)
   return appliances.map((appliance) => ({
-    appliance: `${appliance.slug}-repair`,
+    appliance: hubPath(appliance.slug).replace('/services/', ''),
   }));
 }
 
 // Enable dynamic rendering for on-demand pages
 export const dynamicParams = true;
 
+/**
+ * Appliance slug for the /services/<segment> URL: the hub path itself (hubPath), plus the
+ * loose match the route always accepted (the segment with "-repair" removed). A moved hub
+ * answers only on its new path; its old one 308s in next.config.ts.
+ */
+function resolveAppliance(segment: string): string {
+  const slug = applianceSlugForHub(segment) ?? segment.replace('-repair', '');
+  return slug in hubPathOverrides && hubPath(slug) !== `/services/${segment}` ? '' : slug;
+}
+
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { appliance: applianceSlug } = await params;
-  // Remove -repair suffix to find appliance
-  const cleanSlug = applianceSlug.replace('-repair', '');
+  const cleanSlug = resolveAppliance(applianceSlug);
   const appliance = appliances.find(a => a.slug === cleanSlug);
   if (!appliance) return {};
 
@@ -58,8 +68,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function ApplianceRepairPage({ params }: PageProps) {
   const { appliance: applianceSlug } = await params;
-  // Remove -repair suffix to find appliance
-  const cleanSlug = applianceSlug.replace('-repair', '');
+  const cleanSlug = resolveAppliance(applianceSlug);
   const appliance = appliances.find(a => a.slug === cleanSlug);
   
   if (!appliance) {
@@ -228,7 +237,7 @@ export default async function ApplianceRepairPage({ params }: PageProps) {
       {/* Long-form SEO text sits below reviews so the selling blocks come first */}
       {deep ? <ServiceDeepContent content={deep} /> : <SEOContent appliance={cleanSlug} />}
 
-      <IndexedRelatedLinks path={`/services/${applianceSlug}`} title={`${appliance.name} repair by area and brand`} />
+      <IndexedRelatedLinks path={hubPath(cleanSlug)} title={`${appliance.name} repair by area and brand`} />
     </>
   );
 }

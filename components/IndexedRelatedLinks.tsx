@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { allowlistPaths, isIndexable } from '@/lib/data/indexAllowlist';
-import { appliances } from '@/lib/data/appliances';
+import { appliances, comboSegmentForHub } from '@/lib/data/appliances';
 import { brands } from '@/lib/data/brands';
 import { cities } from '@/lib/data/cities';
 
@@ -41,7 +41,9 @@ function linksFor(path: string): string[] {
   let re: RegExp | null = null;
   let m: RegExpMatchArray | null;
   if ((m = path.match(/^\/services\/([^/]+)$/))) {
-    re = new RegExp(`^/(cities/[^/]+/)?(brands/[^/]+/)?services/${m[1]}$`);
+    // A moved hub (/services/garbage-disposal-repair-denver) still owns the combos that use
+    // the <slug>-repair segment.
+    re = new RegExp(`^/(cities/[^/]+/)?(brands/[^/]+/)?services/${comboSegmentForHub(m[1])}$`);
   } else if ((m = path.match(/^\/brands\/([^/]+)$/))) {
     re = new RegExp(`^/(cities/[^/]+/)?brands/${m[1]}(/services/[^/]+)?$`);
   } else if ((m = path.match(/^\/cities\/([^/]+)$/))) {

@@ -46,7 +46,7 @@ const ALLOWED = new Set<string>([
   '/services/dishwasher-repair',
   '/services/dryer-repair',
   '/services/freezer-repair',
-  '/services/garbage-disposal-repair',
+  '/services/garbage-disposal-repair-denver',
   '/services/gas-dryer-repair',
   '/services/grill-repair',
   '/services/ice-machine-repair',

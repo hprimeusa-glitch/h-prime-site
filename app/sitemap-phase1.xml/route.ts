@@ -1,7 +1,7 @@
 import { MetadataRoute } from 'next';
 import { isIndexable } from '@/lib/data/indexAllowlist';
 import { TEMPLATE_LAST_MODIFIED, lastModifiedFor } from '@/lib/data/lastModified';
-import { appliances } from '@/lib/data/appliances';
+import { appliances, hubPath } from '@/lib/data/appliances';
 import { brands } from '@/lib/data/brands';
 import { publicCities as cities } from '@/lib/data/cities';
 import { getAllPosts } from '@/lib/keystatic';
@@ -41,7 +41,7 @@ export async function GET() {
     },
     // All service pages (15 pages) - HIGH PRIORITY
     ...appliances.map((appliance) => ({
-      url: `${baseUrl}/services/${appliance.slug}-repair`,
+      url: `${baseUrl}${hubPath(appliance.slug)}`,
       lastModified: now,
       changeFrequency: 'weekly' as const,
       priority: 0.9,

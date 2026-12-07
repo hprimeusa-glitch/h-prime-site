@@ -35,6 +35,8 @@ const PAGE_LAST_MODIFIED: Record<string, string> = {
   '/services/gas-dryer-repair': '2026-11-02',
   '/services/wine-cooler-repair': '2026-11-02',
   '/services/ice-machine-repair': '2026-11-28',
+  '/services/garbage-disposal-repair-denver': '2026-12-07', // hub moved to a new URL key
+  '/services/oven-repair': '2026-12-07',
 };
 
 /** Date for one pathname: the page's own rewrite date if it is newer than the template. */

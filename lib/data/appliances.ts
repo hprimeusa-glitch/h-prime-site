@@ -256,6 +256,45 @@ export const appliances = [
   },
 ];
 
+/**
+ * Service hub URLs. Every hub lives at /services/<slug>-repair except the slugs below.
+ *
+ * garbage-disposal, 2026-12-07: Google never crawled /services/garbage-disposal-repair
+ * ("URL is unknown" after Request Indexing on 28.11) while new URLs on this domain get
+ * crawled within a day, so the hub moved to a new URL key. The old path 308s to the new
+ * one (next.config.ts). City and brand combos keep the <slug>-repair segment:
+ * /cities/<city>/services/garbage-disposal-repair is unchanged.
+ *
+ * Read by: hubPath() for every hub link, the canonical, the breadcrumb and the sitemap;
+ * next.config.ts (redirect from the old path); middleware.ts (the ad geo rewrite maps the
+ * new segment back to the combo segment); scripts/seo-content-pipeline/index_allowlist.py
+ * (the new path is core, the old one is excluded).
+ */
+export const hubPathOverrides: Record<string, string> = {
+  'garbage-disposal': '/services/garbage-disposal-repair-denver',
+};
+
+/** Path of the service hub for an appliance slug. */
+export function hubPath(slug: string): string {
+  return hubPathOverrides[slug] ?? `/services/${slug}-repair`;
+}
+
+/** Appliance slug served by /services/<segment>, or undefined (a moved hub's old segment included). */
+export function applianceSlugForHub(segment: string): string | undefined {
+  return appliances.find((a) => hubPath(a.slug) === `/services/${segment}`)?.slug;
+}
+
+/** Segment that city and brand combos use under .../services/ for a hub segment. */
+export function comboSegmentForHub(segment: string): string {
+  const slug = applianceSlugForHub(segment);
+  return slug ? `${slug}-repair` : segment;
+}
+
+/** Old hub paths that permanently redirect to their new hub path. */
+export const movedHubRedirects: { source: string; destination: string }[] = Object.entries(
+  hubPathOverrides
+).map(([slug, destination]) => ({ source: `/services/${slug}-repair`, destination }));
+
 // No commercial appliances for H-Prime (residential focus)
 export const commercialAppliances: typeof appliances = [];
 

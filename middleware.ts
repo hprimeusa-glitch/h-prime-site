@@ -5,6 +5,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { geolocation } from '@vercel/edge';
 import { abApply, abPrepare } from '@/lib/ab/middleware';
+import { comboSegmentForHub } from '@/lib/data/appliances';
 
 // Every page runs through here so the A/B cookie (lib/ab) exists on the first request.
 // The geo rewrite keeps its original scope: isGeoPath below = the old matcher.
@@ -110,7 +111,7 @@ function geoMiddleware(request: NextRequest, init: AbInit): NextResponse {
     const url = request.nextUrl.clone();
 
     if (pathname.match(/^\/services\/.+/)) {
-      const servicePath = pathname.replace('/services/', '');
+      const servicePath = comboSegmentForHub(pathname.replace('/services/', ''));
       url.pathname = `/cities/denver/services/${servicePath}`;
       return NextResponse.rewrite(url, init);
     }
@@ -140,8 +141,10 @@ function geoMiddleware(request: NextRequest, init: AbInit): NextResponse {
   let newPathname = pathname;
 
   // Pattern 1: /services/[appliance]-repair → /cities/[city]/services/[appliance]-repair
+  // A moved hub (lib/data/appliances.ts hubPathOverrides) maps back to the combo segment:
+  // /services/garbage-disposal-repair-denver → /cities/<city>/services/garbage-disposal-repair.
   if (pathname.match(/^\/services\/.+/)) {
-    const servicePath = pathname.replace('/services/', '');
+    const servicePath = comboSegmentForHub(pathname.replace('/services/', ''));
     newPathname = `/cities/${citySlug}/services/${servicePath}`;
   }
 
