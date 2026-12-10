@@ -8,7 +8,7 @@ import UtmCapture from '@/components/UtmCapture';
 import OpenAIPixel from '@/components/OpenAIPixel';
 import PhoneSwap from '@/components/PhoneSwap';
 import { ChromeTop, ChromeBottom } from '@/components/SiteChrome';
-import { AbExposure, AbRuntime } from '@/lib/ab/client';
+import { AbRuntime } from '@/lib/ab/client';
 import { generateOrganizationSchema, generateWebSiteSchema } from '@/lib/seo/schema';
 
 const inter = Inter({
@@ -81,8 +81,6 @@ export default function RootLayout({
           />
         </noscript>
         <AbRuntime />
-        {/* A/A sanity experiment: every visitor is exposed once per page load */}
-        <AbExposure id="hprime-main-aa-1" />
         <ModalProvider>
           <UtmCapture />
           <OpenAIPixel />
