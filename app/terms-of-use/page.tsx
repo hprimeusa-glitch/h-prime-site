@@ -18,7 +18,7 @@ export default function TermsOfUsePage() {
           
           <div className="prose prose-lg max-w-none text-gray-700 space-y-6">
             <p className="text-sm text-gray-500">
-              <strong>Last Updated:</strong> January 9, 2026
+              <strong>Last Updated:</strong> December 14, 2026
             </p>
 
             <section>
@@ -33,7 +33,7 @@ export default function TermsOfUsePage() {
             <section>
               <h2 className="text-2xl font-bold text-gray-900 mt-8 mb-4">2. Services Description</h2>
               <p>
-                {BUSINESS_NAME}, operated by H-Prime Appliance Repair Services LLC, provides appliance repair services 
+                {BUSINESS_NAME}, operated by H-Prime Co, provides appliance repair services 
                 for residential and commercial customers. All services are subject to availability 
                 and scheduling.
               </p>
@@ -65,6 +65,19 @@ export default function TermsOfUsePage() {
               <p>
                 We reserve the right to refuse service to any customer for any lawful reason, 
                 including but not limited to unsafe working conditions or abusive behavior.
+              </p>
+
+              <h3 className="text-xl font-semibold text-gray-900 mt-6 mb-3">Text Message (SMS) Terms</h3>
+              <p>
+                By providing your mobile number and agreeing to receive texts, you consent to receive service messages from H-Prime Co about your repair (appointment confirmations, technician arrival updates, invoices and follow-ups). Consent is not a condition of purchase. Message frequency varies. Msg &amp; data rates may apply.
+              </p>
+              <p>
+                Reply STOP to cancel; reply START to resubscribe. For help, reply HELP or contact{' '}
+                <a href="mailto:help@h-prime-co.com" className="text-orange-600 hover:underline">help@h-prime-co.com</a>
+                {' '}or{' '}
+                <a href="tel:7207846766" className="text-orange-600 hover:underline">(720) 784-6766</a>. Carriers are not liable for delayed or undelivered messages. See our{' '}
+                <Link href="/privacy-policy" className="text-orange-600 hover:underline">Privacy Policy</Link>
+                {' '}for how we handle your information.
               </p>
             </section>
 
@@ -133,7 +146,7 @@ export default function TermsOfUsePage() {
               </p>
               <p>
                 <strong>{BUSINESS_NAME}</strong><br />
-                H-Prime Appliance Repair Services LLC<br />
+                H-Prime Co<br />
                 CO<br />
                 Phone: <a href={`tel:${PHONE_DISPLAY.replace(/\D/g, '')}`} className="text-orange-600 hover:underline">{PHONE_DISPLAY}</a><br />
                 Email: <a href={`mailto:${BUSINESS_EMAIL}`} className="text-orange-600 hover:underline">{BUSINESS_EMAIL}</a>

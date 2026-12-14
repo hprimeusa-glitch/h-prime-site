@@ -19,13 +19,13 @@ export default function PrivacyPolicyPage() {
           <div className="prose prose-lg max-w-none text-gray-700 space-y-6">
             <p className="text-sm text-gray-500">
               <strong>Effective Date:</strong> January 9, 2026<br />
-              <strong>Last Updated:</strong> January 9, 2026
+              <strong>Last Updated:</strong> December 14, 2026
             </p>
 
             <section>
               <h2 className="text-2xl font-bold text-gray-900 mt-8 mb-4">1. Introduction</h2>
               <p>
-                {BUSINESS_NAME}, operated by H-Prime Appliance Repair Services LLC ("we," "us," or "our"), respects your 
+                {BUSINESS_NAME}, operated by H-Prime Co ("we," "us," or "our"), respects your 
                 privacy and is committed to protecting your personal information. This Privacy Policy 
                 explains how we collect, use, disclose, and safeguard your information when you visit 
                 our website or use our services.
@@ -81,6 +81,14 @@ export default function PrivacyPolicyPage() {
                 <li><strong>Business Transfers:</strong> In connection with a merger, acquisition, or sale of assets</li>
                 <li><strong>With Your Consent:</strong> When you explicitly authorize us to share your information</li>
               </ul>
+
+              <h3 className="text-xl font-semibold text-gray-900 mt-6 mb-3">Text Messages (SMS)</h3>
+              <p>
+                If you give us your mobile number and agree to receive text messages, H-Prime Co may send you service texts about your repair: appointment confirmations, technician arrival updates, invoices and follow-ups. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out at any time, or HELP for help.
+              </p>
+              <p>
+                No mobile information will be shared with third parties or affiliates for marketing or promotional purposes. Text messaging opt-in data and consent will not be shared with any third parties, except service providers that deliver the messages on our behalf.
+              </p>
             </section>
 
             <section>
@@ -172,7 +180,7 @@ export default function PrivacyPolicyPage() {
               </p>
               <p>
                 <strong>{BUSINESS_NAME}</strong><br />
-                H-Prime Appliance Repair Services LLC<br />
+                H-Prime Co<br />
                 CO<br />
                 Phone: <a href={`tel:${PHONE_DISPLAY.replace(/\D/g, '')}`} className="text-orange-600 hover:underline">{PHONE_DISPLAY}</a><br />
                 Email: <a href={`mailto:${BUSINESS_EMAIL}`} className="text-orange-600 hover:underline">{BUSINESS_EMAIL}</a>
