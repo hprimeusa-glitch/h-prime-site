@@ -1,6 +1,6 @@
 import type { NextConfig } from "next";
 import { HUB_REDIRECTS } from "./lib/data/hubRedirects";
-import { movedHubRedirects } from "./lib/data/appliances";
+import { appliances, movedHubRedirects } from "./lib/data/appliances";
 
 const nextConfig: NextConfig = {
   // SEO: render <title>, description, canonical and robots in <head> for every user agent.
@@ -61,6 +61,12 @@ const nextConfig: NextConfig = {
   // Redirects from old H-Prime WordPress site
   async redirects() {
     return [
+      // Old nearby-city links appended a second suffix to the service URL.
+      ...appliances.map(({ slug }) => ({
+        source: `/cities/:city/brands/:brand/services/${slug}-repair-repair`,
+        destination: `/cities/:city/brands/:brand/services/${slug}-repair`,
+        statusCode: 301 as const,
+      })),
       // Old service pages → New service pages
       {
         source: '/services/refrigerator-repair-service',
