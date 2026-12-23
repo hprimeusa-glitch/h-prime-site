@@ -15,7 +15,7 @@
  * apply to the URL the browser requested.
  */
 export const HUB_REDIRECTS: { source: string; destination: string }[] = [
-  { source: '/cities/denver/services/dishwasher-repair', destination: '/services/dishwasher-repair' },
+  { source: '/cities/denver/services/dishwasher-repair', destination: '/services/dishwasher-repair-denver' },
   { source: '/cities/denver/services/gas-dryer-repair', destination: '/services/gas-dryer-repair' },
 ];
 

@@ -85,7 +85,7 @@ const nextConfig: NextConfig = {
       },
       {
         source: '/services/dishwasher-repair-service',
-        destination: '/services/dishwasher-repair',
+        destination: '/services/dishwasher-repair-denver',
         permanent: true,
       },
       {

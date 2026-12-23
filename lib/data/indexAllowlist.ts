@@ -42,7 +42,7 @@ const ALLOWED = new Set<string>([
   '/commercial',
   '/service-areas',
   '/services/cooktop-repair',
-  '/services/dishwasher-repair',
+  '/services/dishwasher-repair-denver',
   '/services/dryer-repair',
   '/services/freezer-repair',
   '/services/garbage-disposal-repair-denver',

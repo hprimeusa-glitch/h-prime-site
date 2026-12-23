@@ -265,6 +265,9 @@ export const appliances = [
  * one (next.config.ts). City and brand combos keep the <slug>-repair segment:
  * /cities/<city>/services/garbage-disposal-repair is unchanged.
  *
+ * dishwasher, 2026-12-23: same pattern, never crawled even with a link from a fresh post.
+ * /services/oven-repair stays on its old URL as the control until 2027-01-04.
+ *
  * Read by: hubPath() for every hub link, the canonical, the breadcrumb and the sitemap;
  * next.config.ts (redirect from the old path); middleware.ts (the ad geo rewrite maps the
  * new segment back to the combo segment); scripts/seo-content-pipeline/index_allowlist.py
@@ -272,6 +275,7 @@ export const appliances = [
  */
 export const hubPathOverrides: Record<string, string> = {
   'garbage-disposal': '/services/garbage-disposal-repair-denver',
+  'dishwasher': '/services/dishwasher-repair-denver',
 };
 
 /** Path of the service hub for an appliance slug. */

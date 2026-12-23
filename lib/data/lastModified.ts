@@ -36,6 +36,7 @@ const PAGE_LAST_MODIFIED: Record<string, string> = {
   '/services/wine-cooler-repair': '2026-11-02',
   '/services/ice-machine-repair': '2026-11-28',
   '/services/garbage-disposal-repair-denver': '2026-12-07', // hub moved to a new URL key
+  '/services/dishwasher-repair-denver': '2026-12-23', // hub moved to a new URL key
   '/services/oven-repair': '2026-12-07',
 };
 
