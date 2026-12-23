@@ -149,6 +149,63 @@ function RenderNode({ node }: { node: MarkdocNode }) {
         </blockquote>
       );
 
+    case 'table':
+      // Markdown pipe tables; wide ones scroll inside their own box on a phone
+      return (
+        <div className="my-8 overflow-x-auto rounded-lg border border-gray-200">
+          <table className="w-full min-w-[560px] border-collapse text-left text-sm">
+            {children.map((child, i) => (
+              <RenderNode key={i} node={child} />
+            ))}
+          </table>
+        </div>
+      );
+
+    case 'thead':
+      return (
+        <thead className="bg-gray-100">
+          {children.map((child, i) => (
+            <RenderNode key={i} node={child} />
+          ))}
+        </thead>
+      );
+
+    case 'tbody':
+      return (
+        <tbody>
+          {children.map((child, i) => (
+            <RenderNode key={i} node={child} />
+          ))}
+        </tbody>
+      );
+
+    case 'tr':
+      return (
+        <tr className="border-b border-gray-200 align-top last:border-b-0">
+          {children.map((child, i) => (
+            <RenderNode key={i} node={child} />
+          ))}
+        </tr>
+      );
+
+    case 'th':
+      return (
+        <th scope="col" className="px-4 py-3 font-semibold text-gray-900">
+          {children.map((child, i) => (
+            <RenderNode key={i} node={child} />
+          ))}
+        </th>
+      );
+
+    case 'td':
+      return (
+        <td className="px-4 py-3 text-gray-700">
+          {children.map((child, i) => (
+            <RenderNode key={i} node={child} />
+          ))}
+        </td>
+      );
+
     case 'image':
       return (
         <img

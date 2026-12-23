@@ -74,7 +74,7 @@ export const brandContent: Record<string, BrandContent> = {
         heading: 'Thermador oven, range and cooktop repair',
         paragraphs: [
           'Thermador Pro Grand and Pro Harmony ranges, the wall ovens and the induction and gas cooktops are where the brand earns its reputation, and they are also the appliances where a wrong part costs the most. The failures that bring them into repair are the same few every time: an ignitor that clicks but will not light, a burner that lights and then goes out, an oven that heats unevenly or not at all, a control panel that goes dark, and door hinges that no longer hold the door flat.',
-          'Denver sits at 5,280 feet, and gas appliances behave differently up here. A range that was set up for sea level runs rich at altitude, which shows up as yellow, lazy flames, soot on the bottom of pans and burners that struggle to stay lit on low. Thermador publishes high-altitude conversion for its gas models; if yours was never converted after installation, that is the first thing we check.',
+          'Denver sits at 5,280 feet, and whether that matters depends on the Thermador model. The manual for the Pro Harmony PRD304WHC, for example, requires a high altitude kit for natural gas above 5,400 feet and allows optional rangetop burner adjustments above 2,000 feet, made by a certified professional. Yellow flames can also come from a cap that is not seated, clogged ports or the wrong fuel setup, so we check those along with the altitude rule for your model.',
           'Electric and induction faults come down to the control board, the relay board and the temperature sensor. A broiler that works while the bake element stays cold, or an oven that reports a temperature far from what an oven thermometer shows, is a sensor or relay problem, not a reason to replace a $5,000 range. Thermador ranges report faults as F-codes on the display; note the code before you call, it shortens the diagnosis.',
         ],
       },
@@ -254,7 +254,7 @@ export const brandContent: Record<string, BrandContent> = {
         heading: 'GE oven and range repair: F2, F7 and uneven heat',
         paragraphs: [
           'F2 on a GE oven means the control has seen a temperature above its safety limit, which points at the temperature sensor or the control board. F7 is a keypad or control board fault, usually a stuck key. An oven where the broiler works but bake does not, or that runs far from the set temperature, is a relay or a sensor, not a reason to replace the range.',
-          'Denver is a mile up, and GE gas ranges set up for sea level run rich at altitude: yellow lazy flames, soot on pans, burners that struggle on low. GE publishes high-altitude conversion for its gas models. If yours was installed without it, that is the first thing we check.',
+          'Denver is a mile up, but the GE high altitude kit sheets we checked for gas ranges and cooktops are for natural gas at elevations of more than 6,000 feet, which is above the city. Yellow flames can also come from a cap that is not seated, clogged ports or the wrong fuel setup. We check those along with the altitude rule for your model.',
         ],
       },
       {
@@ -355,7 +355,7 @@ export const brandContent: Record<string, BrandContent> = {
         id: 'oven-refrigerator',
         heading: 'Whirlpool oven, range and refrigerator repair',
         paragraphs: [
-          'Whirlpool and Maytag ovens that heat unevenly, run far from the set temperature or bake while the broiler works are a temperature sensor, a relay or the control board, all repairable parts. Gas ranges in Denver run rich at altitude if they were never converted after installation: yellow flames and soot on pans are the sign, and Whirlpool publishes high-altitude kits for its gas models.',
+          'Whirlpool and Maytag ovens that heat unevenly, run far from the set temperature or bake while the broiler works are a temperature sensor, a relay or the control board, all repairable parts. Yellow flames on a gas range are not automatically the Denver altitude: the Whirlpool help page points to a burner cap that is not seated, clogged ports or an improper propane conversion, so we check those along with the altitude rule in the manual for your model.',
           'Refrigerators that warm on the fresh-food side while the freezer holds are usually the evaporator fan or a frosted evaporator from a failed defrost; warm on both sides with the compressor running constantly is a sealed-system problem that needs a diagnosis before anyone quotes a compressor. Ice makers that stop are most often the inlet valve, the filter or a frozen fill tube.',
         ],
       },
@@ -448,7 +448,7 @@ export const brandContent: Record<string, BrandContent> = {
         id: 'oven-cooktop',
         heading: 'Bosch oven, range and cooktop repair',
         paragraphs: [
-          'Bosch wall ovens and slide-in ranges that heat unevenly, run far from the set temperature or bake while the broiler works are a temperature sensor, a relay or the control board, all replaceable. A convection fan that has gone quiet or noisy is its own motor. Bosch induction cooktops that stop recognising pans or throw a code on one zone are a control or generator board problem and need a technician who has opened one before. Gas ranges in Denver run rich at altitude if they were never converted after installation; yellow flames and soot on pans are the sign.',
+          'Bosch wall ovens and slide-in ranges that heat unevenly, run far from the set temperature or bake while the broiler works are a temperature sensor, a relay or the control board, all replaceable. A convection fan that has gone quiet or noisy is its own motor. Bosch induction cooktops that stop recognising pans or throw a code on one zone are a control or generator board problem and need a technician who has opened one before. Yellow flames on a Bosch gas range can come from a regulator set for the wrong fuel, and Bosch manuals name the elevation above which to contact customer service: 2,000 feet for one group of cooktops, 5,000 feet for one group of slide-in ranges. Denver is above both, so we check the altitude rule for your model along with the burner and the fuel setup.',
         ],
       },
       {

@@ -14,12 +14,12 @@
 export const TEMPLATE_LAST_MODIFIED = '2026-09-20';
 
 const PAGE_LAST_MODIFIED: Record<string, string> = {
-  '/blog': '2026-11-10',
-  '/brands/thermador-repair': '2026-11-10', // back on the standard brand template
-  '/brands/whirlpool-repair': '2026-09-21',
+  '/blog': '2026-12-23',
+  '/brands/thermador-repair': '2026-12-23',
+  '/brands/whirlpool-repair': '2026-12-23',
   '/brands/lg-repair': '2026-09-21',
-  '/brands/ge-repair': '2026-09-21',
-  '/brands/bosch-repair': '2026-09-21',
+  '/brands/ge-repair': '2026-12-23',
+  '/brands/bosch-repair': '2026-12-23',
   '/brands/wolf-repair': '2026-09-28',
   '/brands/sub-zero-repair': '2026-09-28',
   '/brands/electrolux-repair': '2026-10-12',
