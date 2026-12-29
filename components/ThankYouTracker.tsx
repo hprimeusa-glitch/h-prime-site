@@ -11,8 +11,7 @@ export default function ThankYouTracker() {
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({ event: 'thank_you' });
     measureLead();
-    // A/B lead: the Workiz form is a cross-origin iframe, so the redirect to this page is the
-    // only submit signal. Count it once per visitor per browser session: a reload, Back or a
+    // A/B lead: recorded here, not in /api/submit-lead, so the running test keeps one method. Count it once per visitor per browser session: a reload, Back or a
     // second visit to this page in the same tab must not add leads.
     try {
       const key = `ab_lead_ty:${getUid() ?? ''}`;

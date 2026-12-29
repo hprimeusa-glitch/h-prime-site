@@ -1,9 +1,9 @@
-// Captures Google Ads UTM params and maps them to a Workiz booking `ad_group`,
-// so leads in Workiz CRM show which campaign they came from.
+// Captures the ads campaign of the visit and maps it to a short code,
+// so a lead shows which campaign it came from.
 
 const STORAGE_KEY = 'hp_ads_campaign';
 
-// utm_campaign value ({campaignid} or {_campaign}) → Workiz ad_group code.
+// utm_campaign value ({campaignid} or {_campaign}) → campaign code.
 // Codes match the lead-tracking sheet: PMAX / GARD / BSRD / BSRD-N / TR-DM / GER-DM.
 const CAMPAIGN_TO_AD_GROUP: Record<string, string> = {
   '23624394945': 'GARD',
@@ -17,10 +17,6 @@ const CAMPAIGN_TO_AD_GROUP: Record<string, string> = {
   'chatgpt_denver_test': 'CHATGPT',
 };
 
-const WORKIZ_BASE =
-  'https://online-booking.workiz.com/?ac=83c5b14b03e62f92f919b8b4eeb24b5d79e56eebb87e6461f45b9b3a4f852d4e';
-const DEFAULT_AD_GROUP = 'Appliance Repair';
-
 // Call on every navigation: remembers the ads campaign for the session,
 // so the booking form is attributed even if the user browses around first.
 export function captureUtm(search: string): void {
@@ -31,19 +27,16 @@ export function captureUtm(search: string): void {
     const campaign = params.get('utm_campaign');
     if (campaign) sessionStorage.setItem(STORAGE_KEY, campaign);
   } catch {
-    // sessionStorage unavailable (privacy mode) — booking falls back to default
+    // sessionStorage unavailable (privacy mode) — the lead goes without a code
   }
 }
 
-export function getWorkizBookingUrl(): string {
-  let adGroup = DEFAULT_AD_GROUP;
+/** Short campaign code for the lead message, e.g. GARD; null when the visit is not from ads. */
+export function getCampaignCode(): string | null {
   try {
     const stored = sessionStorage.getItem(STORAGE_KEY);
-    if (stored) {
-      adGroup = CAMPAIGN_TO_AD_GROUP[stored] ?? `GADS ${stored}`.slice(0, 60);
-    }
+    return stored ? CAMPAIGN_TO_AD_GROUP[stored] ?? null : null;
   } catch {
-    // keep default
+    return null;
   }
-  return `${WORKIZ_BASE}&ad_group=${encodeURIComponent(adGroup)}`;
 }

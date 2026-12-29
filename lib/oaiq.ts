@@ -47,8 +47,8 @@ export function measurePageView() {
 }
 
 // Conversion event setting "Lead form submit" (lead_created) in the H-Prime ad
-// account. Fired on /thank-you-page — the Workiz booking form is a cross-origin
-// iframe, so the redirect landing is the only submit signal we can observe.
+// account. Fired on /thank-you-page — the page every submitted
+// lead form lands on.
 export function measureLead() {
   ensureOaiq()?.('measure', 'lead_created', { type: 'customer_action' });
 }

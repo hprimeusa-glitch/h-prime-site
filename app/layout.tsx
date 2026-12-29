@@ -5,6 +5,7 @@ import './globals.css';
 import { ModalProvider } from '@/contexts/ModalContext';
 import LeadFormModalWrapper from '@/components/LeadFormModalWrapper';
 import UtmCapture from '@/components/UtmCapture';
+import UTMTracker from '@/components/UTMTracker';
 import OpenAIPixel from '@/components/OpenAIPixel';
 import PhoneSwap from '@/components/PhoneSwap';
 import { ChromeTop, ChromeBottom } from '@/components/SiteChrome';
@@ -83,6 +84,7 @@ export default function RootLayout({
         <AbRuntime />
         <ModalProvider>
           <UtmCapture />
+          <UTMTracker />
           <OpenAIPixel />
           <PhoneSwap />
           <ChromeTop />

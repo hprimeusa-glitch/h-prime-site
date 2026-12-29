@@ -1,91 +1,89 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { TIME_SLOTS, closedRangeFor, isSlotOpen, isValidDateISO } from '@/lib/booking';
 
-interface LeadData {
-  name: string;
-  phone: string;
-  email: string;
-  message?: string;
-  recaptchaToken: string;
-}
+// Checks the lead and hands it to the lead route of the H-Prime gym site, which delivers it
+// to the dispatchers' Telegram group and the client's CRM. The bot token and the CRM key
+// live in that project only, so this site needs no secrets.
+const LEAD_SERVICE_URL =
+  process.env.LEAD_SERVICE_URL || 'https://www.hprime-gym.com/api/submit-lead';
+const LEAD_SERVICE_TIMEOUT_MS = 15_000;
+
+const text = (value: unknown, max = 500): string =>
+  typeof value === 'string' ? value.trim().slice(0, max) : '';
 
 export async function POST(request: NextRequest) {
   try {
-    const data: LeadData = await request.json();
+    const data = await request.json();
 
-    // Validate required fields
-    if (!data.name || !data.phone || !data.email) {
-      return NextResponse.json(
-        { error: 'Missing required fields' },
-        { status: 400 }
-      );
+    const name = text(data.name, 120);
+    const phone = text(data.phone, 30);
+    const email = text(data.email, 200);
+    if (!name || phone.replace(/\D/g, '').length < 10 || !email) {
+      return NextResponse.json({ error: 'Missing required fields' }, { status: 400 });
     }
 
-    let recaptchaScore = 1.0; // Default score when reCAPTCHA is disabled
-
-    // Verify reCAPTCHA token only if configured and token is not 'bypass'
-    const recaptchaSecret = process.env.RECAPTCHA_SECRET_KEY;
-    if (recaptchaSecret && data.recaptchaToken && data.recaptchaToken !== 'bypass') {
-      try {
-        const recaptchaResponse = await fetch(
-          `https://www.google.com/recaptcha/api/siteverify?secret=${recaptchaSecret}&response=${data.recaptchaToken}`,
-          { method: 'POST' }
-        );
-
-        const recaptchaData = await recaptchaResponse.json();
-
-        // Check reCAPTCHA score (minimum 0.3)
-        if (!recaptchaData.success || recaptchaData.score < 0.3) {
-          console.log('Low reCAPTCHA score:', recaptchaData.score);
-          // Save as potential bot, but don't send to Google Ads
-          return NextResponse.json(
-            { error: 'Failed verification' },
-            { status: 400 }
-          );
-        }
-
-        recaptchaScore = recaptchaData.score;
-      } catch (error) {
-        console.log('reCAPTCHA verification failed, proceeding without it');
+    // A window that has already started, a weekend or a holiday is refused here too:
+    // a tab can stay open for hours and its own check goes stale.
+    const preferredDate = text(data.preferredDate, 10);
+    const preferredTimeSlot = text(data.preferredTimeSlot, 30);
+    if (isValidDateISO(preferredDate)) {
+      if (closedRangeFor(preferredDate)) {
+        return NextResponse.json({ error: 'slot_closed', reason: 'day_closed' }, { status: 409 });
+      }
+      if (TIME_SLOTS.includes(preferredTimeSlot) && !isSlotOpen(preferredDate, preferredTimeSlot)) {
+        return NextResponse.json({ error: 'slot_closed', reason: 'closed' }, { status: 409 });
       }
     }
 
-    // Prepare lead data for n8n webhook
-    const leadPayload = {
-      name: data.name,
-      phone: data.phone,
-      email: data.email,
-      message: data.message || '',
-      source: 'website',
-      timestamp: new Date().toISOString(),
-      recaptchaScore: recaptchaScore,
-      url: request.headers.get('referer') || 'unknown',
-    };
-
-    // Send to n8n webhook for processing
-    const webhookUrl = process.env.N8N_WEBHOOK_URL;
-    if (webhookUrl) {
-      await fetch(webhookUrl, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(leadPayload),
-      });
+    const attribution: Record<string, string> = {};
+    for (const [key, value] of Object.entries(data.attribution ?? {})) {
+      if (text(value)) attribution[key] = text(value);
+    }
+    // "GARD (23624394945)": the code dispatchers know plus the Google Ads campaign id.
+    const code = text(data.campaignCode, 30);
+    if (code && attribution.utm_campaign) {
+      attribution.utm_campaign = `${code} (${attribution.utm_campaign})`;
     }
 
-    return NextResponse.json({
-      success: true,
-      message: 'Lead submitted successfully',
+    // Preview deployments never create real leads.
+    if (process.env.VERCEL_ENV === 'preview') {
+      return NextResponse.json({ success: true, message: 'Preview: lead not sent' });
+    }
+
+    const page = text(data.submission_page, 1000) || '/';
+    const res = await fetch(LEAD_SERVICE_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        site: 'denver-appliance',
+        name,
+        phone,
+        email,
+        street: text(data.street),
+        apartment: text(data.apartment),
+        city: text(data.city),
+        zipCode: text(data.zipCode, 10),
+        equipment: text(data.appliance, 1000),
+        preferredDate,
+        preferredTimeSlot,
+        attribution,
+        submission_page: `https://www.h-prime-co.com${page.startsWith('/') ? page : `/${page}`}`,
+      }),
+      signal: AbortSignal.timeout(LEAD_SERVICE_TIMEOUT_MS),
+      cache: 'no-store',
     });
+
+    if (!res.ok) {
+      console.error('[LEAD] delivery failed:', res.status);
+      const body = await res.json().catch(() => null);
+      return res.status === 409
+        ? NextResponse.json(body, { status: 409 })
+        : NextResponse.json({ error: 'Notification failed' }, { status: 502 });
+    }
+
+    return NextResponse.json({ success: true, message: 'Lead submitted successfully' });
   } catch (error) {
-    console.error('Lead submission error:', error);
-    return NextResponse.json(
-      { error: 'Internal server error' },
-      { status: 500 }
-    );
+    console.error('[LEAD] submission error:', error instanceof Error ? error.name : 'unknown');
+    return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
   }
 }
-
-
-
-

@@ -3,7 +3,7 @@
 import { useEffect } from 'react';
 import { X } from 'lucide-react';
 import { abTrack } from '@/lib/ab/client';
-import { getWorkizBookingUrl } from '@/lib/utm';
+import LeadForm from './LeadForm';
 
 interface LeadFormModalProps {
   isOpen: boolean;
@@ -16,9 +16,6 @@ export default function LeadFormModal({ isOpen, onClose }: LeadFormModalProps) {
   }, [isOpen]);
 
   if (!isOpen) return null;
-
-  // Modal only mounts on user click (client-side), safe to read sessionStorage here
-  const bookingUrl = getWorkizBookingUrl();
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">
@@ -37,15 +34,8 @@ export default function LeadFormModal({ isOpen, onClose }: LeadFormModalProps) {
           </button>
         </div>
 
-        {/* Workiz Booking iframe */}
-        <div className="flex-1 min-h-0 overflow-y-auto">
-          <iframe
-            src={bookingUrl}
-            width="100%"
-            height="700"
-            style={{ border: 'none', minHeight: '700px' }}
-            title="Book H-Prime Appliance Repair Service"
-          />
+        <div className="flex-1 min-h-0 overflow-y-auto px-4 sm:px-6 py-4">
+          <LeadForm onSuccess={onClose} />
         </div>
       </div>
     </div>

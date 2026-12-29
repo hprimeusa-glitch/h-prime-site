@@ -18,7 +18,7 @@ export type Experiment = {
 };
 
 export const EXPERIMENTS: Experiment[] = [
-  // Leads on this site come from the Workiz iframe, so 'lead' is recorded on /thank-you-page.
+  // 'lead' is recorded on /thank-you-page (components/ThankYouTracker.tsx), not in the API route.
   // Hero price: B states the $75 service call (subtitle + badge). Exposure next to the hero,
   // residential hero pages only (components/Hero.tsx priceTest; not commercial, not brand deep pages).
   { id: 'hprime-main-hero-price', slot: 'page', status: 'running', variants: ['A', 'B'] },
